@@ -1,0 +1,414 @@
+xynsmusig
+index.html
+style.css
+app.js
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Xynsmusig</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1 class="logo">Xynsmusig</h1>
+    <p class="subtitle">Carrière musicale mystique</p>
+
+    <div class="stats">
+        <p>💖 Popularité : <span id="pop">10</span></p>
+        <p>💰 Argent : <span id="money">100</span> €</p>
+        <p>🌟 Fans : <span id="fans">0</span></p>
+    </div>
+
+    <button onclick="creerMusique()">Créer une musique</button>
+    <button onclick="draguerFan()">Flirter sur la plage</button>
+
+    <canvas id="sky"></canvas>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+color:white;
+background: radial-gradient(circle,#2a0a3d,#0a0a2a);
+}
+
+.logo{
+font-size:70px;
+margin-top:80px;
+text-shadow:0 0 25px violet;
+}
+
+.subtitle{
+opacity:0.8;
+}
+
+.stats{
+margin:20px;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:20px;
+background:purple;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:deeppink;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+// ===== VARIABLES CARRIERE =====
+let popularite = 10
+let argent = 100
+let fans = 0
+
+const popDisplay = document.getElementById("pop")
+const moneyDisplay = document.getElementById("money")
+const fansDisplay = document.getElementById("fans")
+
+// ===== CREATION MUSIQUE =====
+function creerMusique(){
+popularite += Math.floor(Math.random()*5)
+updateStats()
+inspirationFlash()
+}
+
+// ===== FLIRT PLAGE =====
+function draguerFan(){
+fans += 1
+argent += 20
+updateStats()
+}
+
+// ===== ROYALTIES toutes les 3 secondes =====
+setInterval(()=>{
+argent += Math.floor(popularite * 0.5)
+updateStats()
+},3000)
+
+// ===== UPDATE AFFICHAGE =====
+function updateStats(){
+popDisplay.textContent = popularite
+moneyDisplay.textContent = argent
+fansDisplay.textContent = fans
+}
+
+// ===== EFFET INSPIRATION =====
+function inspirationFlash(){
+document.body.style.filter = "brightness(1.4)"
+setTimeout(()=>{
+document.body.style.filter = "none"
+},500)
+}
+
+// ===== CIEL MYSTIQUE =====
+const canvas = document.getElementById("sky")
+const ctx = canvas.getContext("2d")
+
+canvas.width = window.innerWidth
+canvas.height = window.innerHeight
+
+let stars = []
+
+for(let i=0;i<150;i++){ stars.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height, size:Math.random()*2
+    }) } function animateSky(){ ctx.fillStyle="rgba(20,10,40,0.08)" ctx.fillRect(0,0,canvas.width,canvas.height)
+    stars.forEach(s=>{
+    ctx.beginPath()
+    ctx.arc(s.x,s.y,s.size,0,Math.PI*2)
+    ctx.fillStyle="white"
+    ctx.fill()
+    })
+
+    let gradient = ctx.createRadialGradient(
+    canvas.width/2,
+    canvas.height/2,
+    20,
+    canvas.width/2,
+    canvas.height/2,
+    500
+    )
+
+    gradient.addColorStop(0,"rgba(255,150,255,0.3)")
+    gradient.addColorStop(1,"rgba(120,40,180,0)")
+
+    ctx.fillStyle = gradient
+    ctx.fillRect(0,0,canvas.width,canvas.height)
+
+    requestAnimationFrame(animateSky)
+    }
+
+    animateSky()
+    xynsmusig/
+    │
+    ├ index.html
+    ├ style.css
+    └ app.js
+    <!DOCTYPE html>
+    <html lang="fr">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Xynsmusig - City</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <h1 class="logo">Xynsmusig</h1>
+
+        <div class="panel">
+
+            <div class="stats">
+                <p>💖 Popularité : <span id="pop">20</span></p>
+                <p>💰 Argent : <span id="money">200</span> €</p>
+                <p>🌟 Fans : <span id="fans">5</span></p>
+                <p>❤️ Relation : <span id="relation">0</span></p>
+            </div>
+
+            <div class="studio">
+                <h2>🎚 Studio BandLab Style</h2>
+                <button onclick="creerBeat()">Créer un Beat</button>
+                <button onclick="ajouterVoix()">Ajouter Voix</button>
+                <button onclick="sortirHit()">Sortir un Hit</button>
+            </div>
+
+            <div class="social">
+                <h2>🏖 Plage Miami - Flirt</h2>
+                <button onclick="flirter()">Flirter</button>
+                <button onclick="cadeau()">Donner Cadeau</button>
+            </div>
+
+        </div>
+
+        <canvas id="city"></canvas>
+
+        <script src="app.js"></script>
+    </body>
+
+    </html>
+    body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial;
+    color:white;
+    background:linear-gradient(#12002b,#2b0066);
+    text-align:center;
+    }
+
+    .logo{
+    margin-top:40px;
+    font-size:60px;
+    text-shadow:0 0 25px violet;
+    }
+
+    .panel{
+    position:relative;
+    z-index:2;
+    }
+
+    .stats{
+    margin:20px;
+    }
+
+    button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:20px;
+    background:#ff00cc;
+    color:white;
+    cursor:pointer;
+    }
+
+    button:hover{
+    background:#00ccff;
+    }
+
+    canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+    }
+    // ===== VARIABLES =====
+    let popularite = 20
+    let argent = 200
+    let fans = 5
+    let relation = 0
+
+    const popEl = document.getElementById("pop")
+    const moneyEl = document.getElementById("money")
+    const fansEl = document.getElementById("fans")
+    const relationEl = document.getElementById("relation")
+
+    function update(){
+    popEl.textContent = popularite
+    moneyEl.textContent = argent
+    fansEl.textContent = fans
+    relationEl.textContent = relation
+    }
+
+    // ===== STUDIO =====
+    function creerBeat(){
+    popularite += 2
+    flash("#ff00ff")
+    update()
+    }
+
+    function ajouterVoix(){
+    popularite += 3
+    flash("#00ffff")
+    update()
+    }
+
+    function sortirHit(){
+    let gain = Math.floor(popularite * 1.5)
+    argent += gain
+    fans += Math.floor(popularite/5)
+    popularite += 5
+    flash("#ffd700")
+    update()
+    }
+
+    // ===== SOCIAL / DRAGUE AVANCEE =====
+    function flirter(){
+    relation += 5
+    popularite += 1
+    update()
+    }
+
+    function cadeau(){
+    if(argent >= 50){
+    argent -= 50
+    relation += 15
+    fans += 2
+    update()
+    }
+    }
+
+    // ===== ROYALTIES AUTOMATIQUES =====
+    setInterval(()=>{
+    argent += Math.floor(popularite * 0.3)
+    update()
+    },3000)
+
+    // ===== EFFET LUMIERE =====
+    function flash(color){
+    document.body.style.background = color
+    setTimeout(()=>{
+    document.body.style.background = "linear-gradient(#12002b,#2b0066)"
+    },200)
+    }
+
+    // ===== VILLE TOKYO x MIAMI =====
+    const canvas = document.getElementById("city")
+    const ctx = canvas.getContext("2d")
+
+    canvas.width = window.innerWidth
+    canvas.height = window.innerHeight
+
+    let buildings = []
+
+    for(let i=0;i<20;i++){ buildings.push({ x:i*80, height:Math.random()*300+100,
+        color:`hsl(${Math.random()*360},70%,50%)` }) } function drawCity(){
+        ctx.clearRect(0,0,canvas.width,canvas.height) buildings.forEach(b=>{
+        ctx.fillStyle = b.color
+        ctx.fillRect(b.x,canvas.height-b.height,60,b.height)
+        })
+
+        // soleil néon
+        let gradient = ctx.createRadialGradient(
+        canvas.width/2,
+        canvas.height/3,
+        50,
+        canvas.width/2,
+        canvas.height/3,
+        300
+        )
+        gradient.addColorStop(0,"rgba(255,100,200,0.4)")
+        gradient.addColorStop(1,"rgba(0,0,0,0)")
+
+        ctx.fillStyle = gradient
+        ctx.fillRect(0,0,canvas.width,canvas.height)
+
+        requestAnimationFrame(drawCity)
+        }
+
+        drawCity()
+        index.html
+        <script src="app.js"></script>
+        </body>
+        function creerBeat(){
+        popularite += 2
+        update()
+        }
+        app.js
+        let popularite = 20
+        let argent = 200
+        let fans = 5
+        let relation = 0
+
+        function update(){
+        document.getElementById("pop").textContent = popularite
+        document.getElementById("money").textContent = argent
+        document.getElementById("fans").textContent = fans
+        document.getElementById("relation").textContent = relation
+        }
+
+        function creerBeat(){
+        popularite += 2
+        update()
+        }
+
+        function ajouterVoix(){
+        popularite += 3
+        update()
+        }
+
+        function sortirHit(){
+        argent += popularite * 2
+        fans += 2
+        popularite += 5
+        update()
+        }
+
+        function flirter(){
+        relation += 5
+        update()
+        }
+
+        function cadeau(){
+        if(argent >= 50){
+        argent -= 50
+        relation += 15
+        update()
+        }
+        }
+
+        setInterval(()=>{
+        argent += Math.floor(popularite * 0.3)
+        update()
+        },3000)
+
+        update()
+        <springbreak-spirit-ambiance></springbreak-spirit-ambiance>
+        lets go to the plateforme xaysmusig
+        la plateforme fontionne correctement
+        allons y faire un tour
